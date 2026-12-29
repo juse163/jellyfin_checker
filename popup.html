@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Настройки Jellyfin Checker</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="logo" aria-hidden="true">JF</div>
+        <div>
+          <h1>Jellyfin Checker</h1>
+          <p class="subtitle">Поиск по выделенному тексту</p>
+        </div>
+      </header>
+
+      <form id="settings-form" class="form" novalidate>
+        <div class="field">
+          <label for="serverUrl">URL сервера Jellyfin</label>
+          <input
+            id="serverUrl"
+            name="serverUrl"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="http://10.100.0.2:8096"
+          >
+          <p class="hint">Можно указать локальный адрес или домен с базовым путём, например /jellyfin.</p>
+        </div>
+
+        <div class="field">
+          <label for="apiKey">API-ключ</label>
+          <div class="password-wrap">
+            <input
+              id="apiKey"
+              name="apiKey"
+              type="password"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Вставьте API-ключ Jellyfin"
+            >
+            <button type="button" id="toggle-key" class="toggle-key" aria-label="Показать API-ключ" aria-pressed="false">
+              Показать
+            </button>
+          </div>
+          <p class="hint">Jellyfin → Панель управления → Ключи API.</p>
+        </div>
+
+        <label class="checkbox-row" for="searchSeries">
+          <input id="searchSeries" name="searchSeries" type="checkbox" checked>
+          <span class="checkbox-text">
+            <span class="checkbox-title">Искать также сериалы</span>
+            <span class="checkbox-hint">Если выключено, поиск выполняется только среди фильмов.</span>
+          </span>
+        </label>
+
+        <div class="save-row">
+          <span id="save-status" class="save-status" aria-live="polite"></span>
+          <button type="submit" id="save-button" class="button secondary">Сохранить</button>
+        </div>
+
+        <button type="button" id="test-button" class="button primary">
+          <span id="test-button-label">Проверить подключение</span>
+        </button>
+
+        <div id="connection-status" class="connection-status" role="status" aria-live="polite" hidden></div>
+      </form>
+
+      <footer class="footer">
+        <div><kbd>Alt</kbd> + <kbd>J</kbd> — проверить выделенное</div>
+        <div>Или правый клик → «Проверить в Jellyfin»</div>
+      </footer>
+    </main>
+
+    <script src="jellyfin-api.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
